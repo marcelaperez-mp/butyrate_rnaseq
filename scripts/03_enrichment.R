@@ -8,7 +8,7 @@ set.seed(123)   # GSEA uses permutations
 up   <- res_df %>% dplyr::filter(padj < 0.05, log2FoldChange > 0) %>% dplyr::pull(gene)
 down <- res_df %>% dplyr::filter(padj < 0.05, log2FoldChange < 0) %>% dplyr::pull(gene)
 
-# ---- GO over-representation ----
+#GO over-representation
 ego_up   <- enrichGO(up,   universe = res_df$gene, OrgDb = org.Mm.eg.db, keyType = "SYMBOL",
                      ont = "BP", pAdjustMethod = "BH", pvalueCutoff = 0.05, qvalueCutoff = 0.1)
 ego_down <- enrichGO(down, universe = res_df$gene, OrgDb = org.Mm.eg.db, keyType = "SYMBOL",
@@ -24,7 +24,7 @@ ggsave("figures/go_down.png",
        dotplot(ego_down, showCategory = 15, title = "GO BP: down with butyrate"),
        width = 10, height = 8, dpi = 300)
 
-# ---- GSEA (GO BP) ----
+#GSEA (GO BP)
 ranks <- res_df %>% dplyr::filter(!is.na(stat)) %>% dplyr::arrange(dplyr::desc(stat))
 gene_list <- setNames(ranks$stat, ranks$gene)
 
@@ -38,7 +38,7 @@ ggsave("figures/gsea_go_simplified.png",
          facet_grid(. ~ .sign),
        width = 11, height = 8, dpi = 300)
 
-# ---- GSEA (Hallmark) ----
+#GSEA (Hallmark)
 hallmark <- msigdbr(species = "Mus musculus", category = "H") %>%
   dplyr::select(gs_name, gene_symbol)   # if deprecated, use collection = "H"
 gsea_h <- GSEA(gene_list, TERM2GENE = hallmark, pvalueCutoff = 0.05)
