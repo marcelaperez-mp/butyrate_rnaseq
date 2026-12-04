@@ -10,7 +10,7 @@ make_dds <- function(counts, coldata) {
   DESeq(dds)
 }
 
-# ---- QC before exclusion ----
+# QC before exclusion
 dds_all <- make_dds(cd8, coldata)
 vsd_all <- vst(dds_all, blind = TRUE)
 ggsave("figures/pca_before_qc.png",
@@ -19,7 +19,7 @@ write.csv(data.frame(sample = names(colSums(counts(dds_all))),
                      reads  = colSums(counts(dds_all))),
           "results/library_sizes.csv", row.names = FALSE)
 
-# ---- Exclude sample 372 (484K reads vs ~8M median; PC1 outlier) ----
+#Exclude sample 372 (484K reads vs ~8M median; PC1 outlier)
 cd8_f     <- cd8[, colnames(cd8) != "372"]
 coldata_f <- coldata[colnames(cd8_f), ]
 stopifnot(identical(rownames(coldata_f), colnames(cd8_f)))
@@ -29,7 +29,7 @@ vsd <- vst(dds, blind = TRUE)
 ggsave("figures/pca_after_qc.png",
        plotPCA(vsd, intgroup = c("butyrate", "therapy")), width = 7, height = 5, dpi = 300)
 
-# ---- Contrasts ----
+#Contrasts
 rn <- resultsNames(dds)
 print(rn)
 res_but_iso   <- results(dds, name = "butyrate_butyrate_vs_water")
@@ -48,7 +48,7 @@ write.csv(res_df, "results/butyrate_vs_water_antiPD1.csv", row.names = FALSE)
 write.csv(as.data.frame(res_pd1_water) %>% tibble::rownames_to_column("gene"),
           "results/antiPD1_vs_isotype_water.csv", row.names = FALSE)
 
-# ---- Volcano ----
+#Volcano_plot
 library(EnhancedVolcano)
 p_volcano <- EnhancedVolcano(res_df, lab = res_df$gene,
                              x = "log2FoldChange", y = "padj",
