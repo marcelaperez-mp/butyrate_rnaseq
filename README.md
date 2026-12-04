@@ -74,4 +74,4 @@ the data; this is an independent reanalysis of publicly deposited counts.
 2. Install: DESeq2, clusterProfiler, org.Mm.eg.db, GEOquery, tidyverse,
    pheatmap, EnhancedVolcano, msigdbr
 3. In R, from the project folder: `source("scripts/04_robustness_and_heatmaps.R")`
-   (takes a few minutes; package versions are in `results/sessionInfo.txt`)
+   (package versions are in `results/sessionInfo.txt`)
