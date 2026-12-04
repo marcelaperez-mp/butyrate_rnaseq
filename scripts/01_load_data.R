@@ -11,7 +11,7 @@ sample_ids <- strsplit(readLines("data/GSE311754_Counts_CD8.csv.gz", n = 1), ";"
 cd8 <- raw[, -1]
 rownames(cd8) <- raw[, 1]
 colnames(cd8) <- sample_ids
-cd8 <- round(cd8)   # some values were non-integer
+cd8 <- round(cd8)   
 
 # ---- Metadata ----
 gse  <- getGEO("GSE311754", GSEMatrix = TRUE)
