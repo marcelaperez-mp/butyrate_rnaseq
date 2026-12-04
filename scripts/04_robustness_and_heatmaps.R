@@ -2,7 +2,7 @@
 source("scripts/03_enrichment.R")
 library(pheatmap)
 
-# ---- Leave-one-out: drop sample 960 ----
+#Leave-one-out: drop sample 960
 cd8_g     <- cd8_f[, colnames(cd8_f) != "960"]
 coldata_g <- coldata_f[colnames(cd8_g), ]
 dds_g <- make_dds(cd8_g, coldata_g)
@@ -29,7 +29,7 @@ r_loo <- cor(res_full[common, "log2FoldChange"], res_loo[common, "log2FoldChange
 writeLines(paste("log2FC correlation, full vs. leave-out-960:", round(r_loo, 3)),
            "results/leave_one_out_correlation.txt")
 
-# ---- Heatmap 1: top 40 genes ----
+#Heatmap 1: top 40 genes
 annot <- as.data.frame(colData(vsd)[, c("butyrate", "therapy")])
 top_genes <- res_df %>% dplyr::filter(padj < 0.05) %>%
   dplyr::slice_min(padj, n = 40) %>% dplyr::pull(gene)
@@ -38,7 +38,7 @@ pheatmap(assay(vsd)[top_genes, ], scale = "row", annotation_col = annot,
          main = "Top 40 genes: butyrate vs water (anti-PD-1)",
          filename = "figures/heatmap_top_genes.png", width = 9, height = 9)
 
-# ---- Heatmap 2: cell-cycle genes from top GO terms ----
+#Heatmap 2: cell-cycle genes from top GO terms
 ego_up_df <- as.data.frame(ego_up)
 cc_genes <- intersect(unique(unlist(strsplit(ego_up_df$geneID[1:3], "/"))), rownames(vsd))
 pheatmap(assay(vsd)[cc_genes, ], scale = "row", annotation_col = annot,
